@@ -1,6 +1,6 @@
 {
 	"name": "bases-card-wrap",
-	"version": "1.0.5",
+	"version": "1.0.6",
 	"private": true,
 	"description": "Wraps long property values in Bases card views onto more lines, or clamps them to a set number of lines, for each base and view.",
 	"main": "main.js",
@@ -31,7 +31,7 @@
 		"@wdio/mocha-framework": "^9.32.0",
 		"esbuild": "^0.28.2",
 		"eslint": "^9.39.5",
-		"eslint-plugin-obsidianmd": "^0.4.2",
+		"eslint-plugin-obsidianmd": "^0.6.0",
 		"globals": "^17.13.0",
 		"happy-dom": "^20.14.6",
 		"jiti": "^2.7.0",

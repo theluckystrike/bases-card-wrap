@@ -1,5 +1,5 @@
-import { PluginSettingTab, type SettingDefinitionItem } from 'obsidian';
-import { sponsorsSettingItems } from './license/github-obsidian';
+import { PluginSettingTab, type SettingDefinitionItem, type Setting } from 'obsidian';
+import { sponsorsSettingItems, proNoticeKind, renderProValueCard } from './license/github-obsidian';
 import { helloSettingItems } from './hello/settings';
 import { PRO_UI, isPro } from './pro';
 import { describeRule, isEmptyRule, normalizeViewRule, splitKey, type ViewRule } from './rules';
@@ -48,6 +48,7 @@ export class BasesCardWrapSettingTab extends PluginSettingTab {
 	productSettingDefinitions(): SettingDefinitionItem[] {
 		const keys = Object.keys(this.plugin.settings.views).sort((a, b) => a.localeCompare(b));
 		const items: SettingDefinitionItem[] = [
+			{ name: 'Pro catalog value', visible: () => !this.plugin.pro || proNoticeKind(this.plugin.pro) === 'pitch', render: (setting: Setting) => { setting.settingEl.empty(); renderProValueCard(setting.settingEl, { pluginId: 'bases-card-wrap', surface: 'settings', detail: PRO_UI.proSummary }); } },
 			{
 				name: 'How to set a rule',
 				desc: 'Open a base in cards view. Run the command "Set card wrap for this view". Each view of each base keeps its own rule.',
