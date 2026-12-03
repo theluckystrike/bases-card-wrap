@@ -450,7 +450,12 @@ export default class BasesCardWrapPlugin extends Plugin {
 	/** Keeps the plan that is on the element while the base file is read again. */
 	private currentPlan(el: HTMLElement): ViewPlan | null {
 		const sig = this.applied.get(el);
-		return sig ? (JSON.parse(sig) as ViewPlan) : null;
+		if (!sig) return null;
+		try {
+			return JSON.parse(sig) as ViewPlan;
+		} catch {
+			return null;
+		}
 	}
 
 	/** Finds the base file and the view name of a cards view element. */
@@ -519,7 +524,8 @@ export default class BasesCardWrapPlugin extends Plugin {
 		const win = el.win;
 		let ro = this.resizeObservers.get(win);
 		if (!ro) {
-			const RO = (win as Window & { ResizeObserver: typeof ResizeObserver }).ResizeObserver;
+			const RO = (win as Window & { ResizeObserver?: typeof ResizeObserver }).ResizeObserver;
+			if (!RO) return;
 			ro = new RO((entries: ResizeObserverEntry[]) => {
 				const changed: HTMLElement[] = [];
 				for (const entry of entries) {
@@ -657,8 +663,13 @@ export function cardsFit(view: HTMLElement): boolean {
 
 /** Reads the view names, the property order of each view and the display names from .base text. */
 export function parseBase(text: string): BaseInfo | null {
-	const data = parseYaml(text) as unknown;
-	if (!data || typeof data !== 'object') return { views: [], labels: {} };
+	let data: unknown;
+	try {
+		data = parseYaml(text) as unknown;
+	} catch {
+		return null;
+	}
+	if (!data || typeof data !== 'object' || Array.isArray(data)) return { views: [], labels: {} };
 	const d = data as { views?: unknown; properties?: unknown };
 	const views: BaseInfo['views'] = [];
 	if (Array.isArray(d.views)) {
@@ -668,12 +679,12 @@ export function parseBase(text: string): BaseInfo | null {
 			const order = (v as { order?: unknown }).order;
 			views.push({
 				name: typeof name === 'string' ? name : '',
-				order: Array.isArray(order) ? order.filter((x): x is string => typeof x === 'string') : null,
+				order: Array.isArray(order) ? order.filter((x): x is string => typeof x === 'string' && x.trim() !== '') : null,
 			});
 		}
 	}
 	const labels: Record<string, string> = {};
-	if (d.properties && typeof d.properties === 'object') {
+	if (d.properties && typeof d.properties === 'object' && !Array.isArray(d.properties)) {
 		for (const [k, v] of Object.entries(d.properties as Record<string, unknown>)) {
 			const name = v && typeof v === 'object' ? (v as { displayName?: unknown }).displayName : undefined;
 			if (typeof name === 'string' && name.trim() !== '') labels[propId(k)] = name;

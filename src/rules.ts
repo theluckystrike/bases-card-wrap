@@ -44,7 +44,7 @@ export function normalizeRule(raw: unknown): PropRule {
 export function normalizeViewRule(raw: unknown): ViewRule {
 	const r = raw && typeof raw === 'object' ? (raw as Record<string, unknown>) : {};
 	const props: Record<string, PropRule> = {};
-	if (r.props && typeof r.props === 'object') {
+	if (r.props && typeof r.props === 'object' && !Array.isArray(r.props)) {
 		for (const [k, v] of Object.entries(r.props as Record<string, unknown>)) {
 			if (typeof k !== 'string' || k === '') continue;
 			props[k] = normalizeRule(v);
@@ -76,7 +76,7 @@ export function splitKey(key: string): { basePath: string; viewName: string } | 
  * When the new key already has a rule, the moved rule replaces it (the user renamed this file onto that name).
  */
 export function renameKeys<T>(views: Record<string, T>, oldPath: string, newPath: string): Record<string, T> {
-	if (oldPath === newPath) return views;
+	if (!oldPath || !newPath || oldPath === newPath) return views;
 	let changed = false;
 	const out: Record<string, T> = {};
 	const moved: Record<string, T> = {};
@@ -218,5 +218,6 @@ export function describeRule(rule: ViewRule, label: (prop: string) => string = (
 export function guardStep(fits: boolean, firstMiss: number | null, now: number, waitMs: number): 'ok' | 'wait' | 'pause' {
 	if (fits) return 'ok';
 	if (firstMiss === null) return 'wait';
+	if (!Number.isFinite(firstMiss) || !Number.isFinite(now) || !Number.isFinite(waitMs)) return 'wait';
 	return now - firstMiss < waitMs ? 'wait' : 'pause';
 }

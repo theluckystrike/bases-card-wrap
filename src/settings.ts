@@ -21,7 +21,7 @@ export const DEFAULT_SETTINGS: BasesCardWrapSettings = {
 export function normalizeSettings(saved: Partial<BasesCardWrapSettings> | null | undefined): BasesCardWrapSettings {
 	const s = saved ?? {};
 	const views: Record<string, ViewRule> = {};
-	if (s.views && typeof s.views === 'object') {
+	if (s.views && typeof s.views === 'object' && !Array.isArray(s.views)) {
 		for (const [k, v] of Object.entries(s.views)) {
 			if (!splitKey(k)) continue;
 			const rule = normalizeViewRule(v);
