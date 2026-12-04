@@ -48,7 +48,23 @@ export class BasesCardWrapSettingTab extends PluginSettingTab {
 	productSettingDefinitions(): SettingDefinitionItem[] {
 		const keys = Object.keys(this.plugin.settings.views).sort((a, b) => a.localeCompare(b));
 		const items: SettingDefinitionItem[] = [
-			{ name: 'Pro catalog value', visible: () => !this.plugin.pro || proNoticeKind(this.plugin.pro) === 'pitch', render: (setting: Setting) => { setting.settingEl.empty(); renderProValueCard(setting.settingEl, { pluginId: 'bases-card-wrap', surface: 'settings', detail: PRO_UI.proSummary }); } },
+			{
+				name: 'Pro catalog value',
+				visible: () => !this.plugin.pro || proNoticeKind(this.plugin.pro) === 'pitch',
+				render: (setting: Setting) => {
+					setting.settingEl.empty();
+					renderProValueCard(setting.settingEl, {
+						pluginId: 'bases-card-wrap',
+						surface: 'settings',
+						detail: PRO_UI.proSummary,
+						proFeatures: [
+							'Set one vault default wrap rule for every Bases cards view without a custom rule',
+							'Wrap long card properties inside inline base code blocks embedded in notes',
+							'Keep every unconfigured cards view updated automatically without editing .base files',
+						],
+					});
+				},
+			},
 			{
 				name: 'How to set a rule',
 				desc: 'Open a base in cards view. Run the command "Set card wrap for this view". Each view of each base keeps its own rule.',
