@@ -208,6 +208,7 @@ export default class BasesCardWrapPlugin extends Plugin {
 		const file = this.app.vault.getFileByPath(basePath);
 		void (async () => {
 			const info = file ? await this.readBase(file) : null;
+			if (this.unloaded) return;
 			const order = domIds ?? info?.views.find((v) => v.name === viewName)?.order ?? null;
 			const ids = (order ?? []).map(propId);
 			const label = (p: string): string => {

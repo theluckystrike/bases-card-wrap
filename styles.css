@@ -478,6 +478,17 @@
 	flex-wrap: wrap;
 }
 
+.bcw-modal .bcw-status {
+	min-height: 1.25em;
+	margin: 8px 0 0;
+	font-size: var(--font-ui-smaller);
+	color: var(--text-muted);
+}
+
+.bcw-modal .bcw-status.is-error {
+	color: var(--text-error);
+}
+
 /* Pro value card */
 .pf-pro-value-card {
 	display: flex;

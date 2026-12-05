@@ -1,10 +1,11 @@
 {
 	"id": "bases-card-wrap",
 	"name": "Bases Card Wrap",
-	"version": "1.0.13",
+	"version": "1.0.14",
 	"changes": [
-		"Added a one-click Reset all button in the card wrap modal so you can clear custom property rules at once.",
-		"Added accessible labels to every wrap mode and line count dropdown for screen readers."
+		"Preserved keyboard focus in the card wrap modal after changing wrap modes, line counts, or resetting rules.",
+		"Added a polite screen-reader status region and save-error feedback in the card wrap modal, plus descriptive labels on unused rule delete buttons.",
+		"Guarded modal opening and redraws against closing or unloading while a save or base read is still running."
 	],
 	"tip": "Open a base in cards view and run the command \"Set card wrap for this view\". Each view of each base keeps its own rule.",
 	"thanks": "Hi, I am Michael, a solo developer in Poland. Bases Card Wrap is one of over 100 small plugins that I make. Thank you for trusting it with your notes.",
