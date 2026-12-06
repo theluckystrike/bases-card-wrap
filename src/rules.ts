@@ -211,6 +211,18 @@ export function describeRule(rule: ViewRule, label: (prop: string) => string = (
 }
 
 /**
+ * Cycles the "all properties" wrap mode of a view rule: core -> clamp -> wrap -> core.
+ * Keeps existing per-property overrides and line count.
+ */
+export function cycleViewRule(current: ViewRule | null | undefined): ViewRule {
+	const props = current ? { ...current.props } : {};
+	const lines = current ? clampLines(current.all.lines) : DEFAULT_LINES;
+	const mode = current?.all.mode ?? 'core';
+	const nextMode: WrapMode = mode === 'core' ? 'clamp' : mode === 'clamp' ? 'wrap' : 'core';
+	return { props, all: { mode: nextMode, lines } };
+}
+
+/**
  * The guard step of one view. "ok" when the drawn cards fit their core slots. "wait" when they do not fit and the
  * first miss of this view is less than waitMs ago (core can measure again, for example after styles.css loads), or
  * when this is the first miss (firstMiss null). "pause" when they still do not fit waitMs after the first miss.

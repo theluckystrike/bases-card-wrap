@@ -1,9 +1,9 @@
 {
 	"id": "bases-card-wrap",
 	"name": "Bases Card Wrap",
-	"version": "1.0.15",
+	"version": "1.1.0",
 	"changes": [
-		"The Pro card in settings now displays both direct GitHub Sponsors options ($29 lifetime one-time and $9/mo monthly, cancel anytime) with accessible labels."
+		"Added the \"Cycle card wrap mode for this view\" command to switch an active cards view between one line, clamped lines, and scrollable wrap without opening the rule window."
 	],
 	"tip": "Open a base in cards view and run the command \"Set card wrap for this view\". Each view of each base keeps its own rule.",
 	"thanks": "Hi, I am Michael, a solo developer in Poland. Bases Card Wrap is one of over 100 small plugins that I make. Thank you for trusting it with your notes.",

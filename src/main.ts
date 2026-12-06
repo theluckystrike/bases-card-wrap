@@ -5,7 +5,7 @@ import { setupHello } from './hello/index';
 import { PRO_DEFAULT, SPONSORS, bindPro, isPro, onProChange, proNotice, resetPro } from './pro';
 import { DEFAULT_SETTINGS, BasesCardWrapSettingTab, normalizeSettings, type BasesCardWrapSettings } from './settings';
 import { RuleModal } from './modal';
-import { effectiveRule, embedLinkPath, guardStep, isEmptyRule, isPlanClass, propId, renameKeys, renameView, viewKey, viewPlan, type ViewPlan, type ViewRule } from './rules';
+import { cycleViewRule, describeRule, effectiveRule, embedLinkPath, guardStep, isEmptyRule, isPlanClass, propId, renameKeys, renameView, viewKey, viewPlan, type ViewPlan, type ViewRule } from './rules';
 import WHATS_NEW from './whats-new.json';
 
 /** How often to ask the license state whether a check is due. It sends a request only when signed in and due (7 days). */
@@ -98,6 +98,17 @@ export default class BasesCardWrapPlugin extends Plugin {
 			},
 		});
 
+		this.addCommand({
+			id: 'cycle-view-wrap',
+			name: 'Cycle card wrap mode for this view',
+			checkCallback: (checking) => {
+				const target = this.activeCardsView();
+				if (!target) return false;
+				if (!checking) void this.cycleViewWrap(target.basePath, target.viewName);
+				return true;
+			},
+		});
+
 		this.registerEvent(
 			this.app.vault.on('rename', (file, oldPath) => {
 				const next = renameKeys(this.settings.views, oldPath, file.path);
@@ -179,6 +190,16 @@ export default class BasesCardWrapPlugin extends Plugin {
 		this.settings.views = views;
 		await this.saveSettings();
 		this.refresh();
+	}
+
+	/** Cycles the active cards view wrap mode between core, clamped lines, and scrollable wrap. */
+	async cycleViewWrap(basePath: string, viewName: string): Promise<ViewRule> {
+		const key = viewKey(basePath, viewName);
+		const next = cycleViewRule(this.settings.views[key] ?? null);
+		await this.setViewRule(key, next);
+		const summary = isEmptyRule(next) ? 'One line (default)' : describeRule(next, (p) => this.propLabel(p));
+		new Notice(`Card wrap for "${viewName}": ${summary}`);
+		return next;
 	}
 
 	/** Applies the rules again to every cards view. */

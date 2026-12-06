@@ -66,6 +66,8 @@ The plugin needs Obsidian 1.13.4 or later. It is not desktop only, and it uses n
 
 The command also works in a note that embeds a base. It opens the rule of the first embedded cards view.
 
+To switch modes faster, run "Cycle card wrap mode for this view" from the command palette (or assign a hotkey to it). Each run steps the view through clamped lines, scrollable wrap, and back to one line while keeping any per-property rules intact.
+
 A property row can also say "Same as all properties". Then the property uses the mode of the "All properties" row.
 
 ## Settings
