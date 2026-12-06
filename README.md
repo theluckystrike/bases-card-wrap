@@ -127,11 +127,11 @@ After a successful check, Pro can work offline for up to 14 days. Sign out or a 
 
 Report a problem or ask for a feature at https://github.com/theluckystrike/bases-card-wrap/issues. Tell us your Obsidian version, the view type and the rule that you set.
 
-## Thirty-second quickstart
+## 30-second workflow quickstart
 
-1. Open Obsidian Settings, select Community plugins, and enable Bases Card Wrap.
-2. Open the Bases Card Wrap settings tab to review default vault options.
-3. Run the main command from the Obsidian command palette to test it on any note.
+1. Open a `.base` file in a cards view and run "Set card wrap for this view" from the command palette.
+2. Pick 1 to 10 lines (or full scrollable wrap) for any long property row.
+3. Close the modal to save. Cards in that view and its note embeds update right away.
 
 ## Free and Pro comparison
 
@@ -146,3 +146,7 @@ Report a problem or ask for a feature at https://github.com/theluckystrike/bases
 - [Start monthly Pro ($9/mo, cancel anytime)](https://github.com/sponsors/theluckystrike/sponsorships?sponsor=theluckystrike&tier_id=690564&frequency=recurring)
 - [Try 60 free Obsidian browser tools](https://notemods.com/tools/)
 - [Download 35 Obsidian Starter Vaults](https://notemods.com/starter-vault/)
+
+## Need a custom Obsidian plugin for work
+
+Need a custom plugin or workflow adjustment for your team? [NoteMods Custom](https://notemods.com/custom/) offers a $199 tweak, a $999 sprint, or a $9,999 same-day dedicated build. For Pro options across all NoteMods plugins, check out [NoteMods Pro](https://notemods.com/pro/) at $9/mo monthly or $29 lifetime.
